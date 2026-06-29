@@ -1,0 +1,49 @@
+import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
+
+import '../../../shared/custom_text.dart';
+
+class OrderDetailsWidget extends StatelessWidget {
+  const OrderDetailsWidget({super.key, required this.order, required this.taxes, required this.fees, required this.total, required this.time});
+
+  final String order,taxes,fees,total,time;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(children: [
+      checkoutWidget('Order', order,false,false),
+      Gap(10),
+      checkoutWidget('Taxes', taxes,false,false),
+      Gap(10),
+      checkoutWidget('Delivery fees', fees,false,false),
+      Gap(10),
+      Divider(),
+      Gap(10),
+      checkoutWidget('Total:', total,true,false),
+      Gap(10),
+      checkoutWidget('Estimated delivery time::', time,true,true),
+
+    ],);
+  }
+}
+
+Widget checkoutWidget( title, price, isBold,isSmall) {
+  return Row(
+    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    children: [
+      CustomText(
+        text: title,
+        size:isSmall?12: 18,
+        weight:isBold?FontWeight.bold :FontWeight.w400,
+        color:isBold?Colors.black: Colors.grey.shade600,
+      ),
+      CustomText(
+        text: '$price \$',
+        size:isSmall?12: 15,
+        weight:isBold?FontWeight.bold :FontWeight.w400,
+        color:isBold?Colors.black: Colors.grey.shade600,
+      ),
+    ],
+  );
+}
+
